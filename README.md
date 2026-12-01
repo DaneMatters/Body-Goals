@@ -21,10 +21,10 @@ to-do list with its own EDIT SCHEDULE mode). That's gone — in practice,
 water and food get logged from the Food tab and workouts from the
 Workouts tab, so the schedule queue was one more click without a real
 use. Home is now a quick trophy case instead: a CURRENT PRs card shows
-your best-ever estimated 1RM on each of four lifts (Incline Barbell Bench
-Press, Barbell Back Squat, Barbell Deadlift, Standing Barbell Military
-Press/Overhead Press) with the date it was set, and a TROPHIES card
-shows your most recently earned trophies
+your best-ever estimated 1RM on each of four lifts (Bench, Barbell Back
+Squat, Barbell Deadlift, Standing Barbell Military Press/Overhead Press)
+with the date it was set, and a TROPHIES card shows your most recently
+earned trophies
 in full color (up to 6), with an "N of 28" pill that jumps straight to
 Progress → Trophies for the complete list. Log nothing yet and TROPHIES
 shows a plain empty-state message instead of a blank card. The
@@ -40,6 +40,14 @@ shows is actual logged activity instead of an XP number.
 
 (The TODAY'S QUEST card that used to sit here — a rotating daily nudge
 to log a weigh-in, a workout, water, or protein — has been removed.)
+
+"Bench" isn't tied to one specific bench variant: it shows whichever of
+Incline Barbell Bench Press or Flat Barbell Bench Press currently has
+the higher estimated 1RM, so the tile always reflects your actual best
+bench rather than going stale the moment your program (or your own
+focus) shifts from one variant to the other. The badges that reference
+"a main lift" (Two/Three/Four Plates, Hat Trick) count a PR on either
+bench variant the same way.
 
 Tap any CURRENT PR tile and a pop-up shows exactly which set produced
 that estimate (weight × reps, and the date), the Epley formula math that

@@ -213,8 +213,10 @@ function levelTitle(level){if(level<=5)return 'Titan';if(level<=10)return 'Gym R
 function sinceStart(dateStr){return dateStr>=(state.gamifyStart||'0000-00-00')}
 function myWorkoutsSince(){return (state.workouts||[]).filter(w=>sinceStart(w.date))}
 function workoutVolume(w){return (w.exercises||[]).reduce((n,e)=>n+e.sets.filter(s=>s.done&&!s.warmup).reduce((a,s)=>a+(+s.weight||0)*(+s.reps||0),0),0)}
+const BENCH_VARIANTS=['Incline Barbell Bench Press','Flat Barbell Bench Press'];
+const MAIN_LIFT_NAMES=[...BENCH_VARIANTS,'Barbell Back Squat','Barbell Deadlift'];
 function mainLiftBestSince(){
-  const names=['Incline Barbell Bench Press','Barbell Back Squat','Barbell Deadlift'];
+  const names=MAIN_LIFT_NAMES;
   let best=0;
   myWorkoutsSince().forEach(w=>(w.exercises||[]).forEach(e=>{
     if(e.skipped||!names.includes(canonicalExercise(e.name)))return;
@@ -223,7 +225,7 @@ function mainLiftBestSince(){
   return best;
 }
 function hatTrickSince(){
-  const names=['Incline Barbell Bench Press','Barbell Back Squat','Barbell Deadlift'],firstPr={};
+  const names=MAIN_LIFT_NAMES,firstPr={};
   myWorkoutsSince().forEach(w=>(w.exercises||[]).forEach(e=>{
     if(e.skipped)return;const n=canonicalExercise(e.name);
     if(!names.includes(n)||!e.sets.some(x=>x.pr))return;
@@ -274,7 +276,6 @@ const BADGE_DEFS=[
 ];
 function fmtSet(x){return `${x.weight}×${x.reps}`}
 function badgeAchievementDetail(id){
-  const names=['Incline Barbell Bench Press','Barbell Back Squat','Barbell Deadlift'];
   const mkLine=(hit)=>hit?`<div class="pr-line">${esc(hit.name)} — ${fmtSet(hit)}${hit.prType?` <span class="pr-line-tag">${esc(hit.prType)}</span>`:''}</div>`:'';
   if(id==='plates225'||id==='plates315'||id==='plates405'){
     const hit=mainLiftBestSetSince();
@@ -294,7 +295,9 @@ function badgeAchievementDetail(id){
   }
   if(id==='hattrick'){
     const det=hatTrickDetail();
-    const lines=names.map(n=>det[n]?mkLine(det[n]):`<div class="muted">${esc(n)}: —</div>`);
+    const benchHit=BENCH_VARIANTS.map(n=>det[n]).find(Boolean)||null;
+    const rows=[['Bench',benchHit],['Barbell Back Squat',det['Barbell Back Squat']],['Barbell Deadlift',det['Barbell Deadlift']]];
+    const lines=rows.map(([label,hit])=>hit?mkLine(hit):`<div class="muted">${esc(label)}: —</div>`);
     return {lines,workoutId:null};
   }
   if(id==='comeback'){
@@ -346,7 +349,7 @@ function badgeAchievementDetail(id){
   return {lines:[],workoutId:null};
 }
 function mainLiftBestSetSince(){
-  const names=['Incline Barbell Bench Press','Barbell Back Squat','Barbell Deadlift'];
+  const names=MAIN_LIFT_NAMES;
   let best=null;
   myWorkoutsSince().forEach(w=>(w.exercises||[]).forEach(e=>{
     if(e.skipped||!names.includes(canonicalExercise(e.name)))return;
@@ -373,7 +376,7 @@ function firstPRSince(){
   return best;
 }
 function hatTrickDetail(){
-  const names=['Incline Barbell Bench Press','Barbell Back Squat','Barbell Deadlift'],firstPr={};
+  const names=MAIN_LIFT_NAMES,firstPr={};
   myWorkoutsSince().forEach(w=>(w.exercises||[]).forEach(e=>{
     if(e.skipped)return;const n=canonicalExercise(e.name);
     if(!names.includes(n))return;
@@ -530,12 +533,16 @@ function mainLiftTrendLb(series,best){
   return delta>0?delta:null;
 }
 function mainLiftCurrentPRs(){
-  const lifts=[['Incline Barbell Bench Press','Bench'],['Barbell Back Squat','Squat'],['Barbell Deadlift','Deadlift'],['Standing Barbell Military Press','OHP']];
-  return lifts.map(([name,short])=>{
-    const series=exercise1RMSeries(name);
-    const best=series.length?series.reduce((b,p)=>p.y>b.y?p:b,series[0]):null;
-    const trend=mainLiftTrendLb(series,best);
-    return {name,short,best,trend};
+  const lifts=[[BENCH_VARIANTS,'Bench'],[['Barbell Back Squat'],'Squat'],[['Barbell Deadlift'],'Deadlift'],[['Standing Barbell Military Press'],'OHP']];
+  return lifts.map(([names,short])=>{
+    const candidates=names.map(name=>{
+      const series=exercise1RMSeries(name);
+      const best=series.length?series.reduce((b,p)=>p.y>b.y?p:b,series[0]):null;
+      return {name,series,best};
+    }).filter(c=>c.best);
+    const picked=candidates.length?candidates.reduce((b,c)=>c.best.y>b.best.y?c:b,candidates[0]):{name:names[0],series:[],best:null};
+    const trend=mainLiftTrendLb(picked.series,picked.best);
+    return {name:picked.name,short,best:picked.best,trend};
   });
 }
 function showLiftPRDetail(name,best){
