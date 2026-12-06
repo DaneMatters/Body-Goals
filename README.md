@@ -479,6 +479,8 @@ main lifts — incline bench, back squat, standing overhead press,
 deadlift — are now %1RM-phased on this program too, same 3-month/75%
 →80%→85% structure as the other program, just with its own 1RMs and
 rep scheme (6/5/4 reps for the first three, a flat 5/5/5 for deadlift).
+Incline bench and deadlift run 5 sets; back squat and overhead press
+stay at 4.
 + NEW creates a blank program and drops you straight into EDIT mode to
 build it out with the same Add Day/Add Exercise tools used everywhere
 else — there's no separate "custom program" flow, building your own
