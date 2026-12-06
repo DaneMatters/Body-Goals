@@ -455,7 +455,15 @@ and exercises; or pick "⚙ Manage Programs…" for the rest — + NEW
 PROGRAM, a 👁 to view any program's full day-by-day exercise breakdown
 without switching to it or editing anything, a pencil to rename any
 program, and a delete button on the inactive ones (the active program
-can't be deleted — switch away first, then delete it from there). 👁
+can't be deleted — switch away first, then delete it from there). In
+that same delete button's spot, the active program instead gets a
+↺ RESTART button — for a week like a planned deload or 1RM-testing week
+where you deliberately skipped the actual program, this resets today
+back to Day 1: the day/week counter and the %1RM phase (back to Month 1
+of 3) start over from today, while every logged workout, badge, and 1RM
+number stays exactly as it was — nothing gets deleted, it's purely a
+reset of where the 12-week clock thinks you are. Confirms first, since
+it changes how "missed" days are counted from here on. 👁
 VIEW is read-only and safe to poke around in even mid-workout — no
 LOAD, no edits, just every day's exercises with their sets × reps (or
 current phase's %1RM for phased lifts), so you can see what a program

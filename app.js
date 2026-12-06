@@ -667,7 +667,7 @@ function programsMenuModal(){
     const rows=Object.entries(lib).map(([id,p])=>{
       const active=id===state.activeProgramId;
       const weeks=p.startDate?Math.max(1,Math.floor((nowDate()-new Date(p.startDate+'T00:00:00'))/86400000/7)+1):0;
-      return `<div class="history-item"><div class="row between gap"><div style="min-width:0"><b>${esc(p.label)}</b>${active?' <span class="badge pr">ACTIVE</span>':''}<div class="muted" style="margin-top:3px">${p.startDate?`Started ${p.startDate} · week ${weeks}`:'Not started yet'}</div></div><div class="row gap">${active?'':`<button class="btn small ghost" data-switch-program="${esc(id)}">LOAD</button>`}<button class="btn small ghost" data-view-program="${esc(id)}">👁</button><button class="btn small ghost" data-rename-program="${esc(id)}">✎</button>${active?'':`<button class="btn small danger" data-delete-program="${esc(id)}">✕</button>`}</div></div></div>`;
+      return `<div class="history-item"><div class="row between gap"><div style="min-width:0"><b>${esc(p.label)}</b>${active?' <span class="badge pr">ACTIVE</span>':''}<div class="muted" style="margin-top:3px">${p.startDate?`Started ${p.startDate} · week ${weeks}`:'Not started yet'}</div></div><div class="row gap">${active?`<button class="btn small ghost" data-restart-program="${esc(id)}">↺ RESTART</button>`:`<button class="btn small ghost" data-switch-program="${esc(id)}">LOAD</button>`}<button class="btn small ghost" data-view-program="${esc(id)}">👁</button><button class="btn small ghost" data-rename-program="${esc(id)}">✎</button>${active?'':`<button class="btn small danger" data-delete-program="${esc(id)}">✕</button>`}</div></div></div>`;
     }).join('');
     overlay.innerHTML=`<div class="modal-card"><div class="row between"><div class="modal-title">Programs</div><button class="btn small ghost" data-close>Close</button></div><button class="btn ghost full" style="margin:12px 0" data-add-program>+ NEW PROGRAM</button>${rows||'<div class="history-empty">No saved programs yet.</div>'}</div>`;
     overlay.querySelector('[data-close]').onclick=()=>overlay.remove();
@@ -680,6 +680,15 @@ function programsMenuModal(){
     overlay.querySelectorAll('[data-view-program]').forEach(b=>b.onclick=()=>viewProgramModal(b.dataset.viewProgram));
     overlay.querySelectorAll('[data-rename-program]').forEach(b=>b.onclick=()=>{renameProgramPrompt(b.dataset.renameProgram);draw()});
     overlay.querySelectorAll('[data-delete-program]').forEach(b=>b.onclick=()=>{deleteProgramPrompt(b.dataset.deleteProgram);draw()});
+    overlay.querySelectorAll('[data-restart-program]').forEach(b=>b.onclick=()=>{
+      const id=b.dataset.restartProgram,l=state.programLibrary[id];
+      if(confirm(`Restart "${l.label}"? Today becomes Day 1 again — the day/week counter and %1RM phase (back to Month 1 of 3) reset, but your logged workouts, badges, and 1RM numbers are untouched.`)){
+        const today=isoDate(nowDate());
+        state.settings.programStartDate=today;
+        l.startDate=today;
+        save();toast('Program restarted — today is Day 1.');draw();render();
+      }
+    });
   };
   draw();
   document.body.appendChild(overlay);
