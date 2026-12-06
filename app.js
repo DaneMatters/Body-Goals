@@ -47,7 +47,7 @@ const DEFAULT_PROGRAM={
 const UPB_PCT=[0.75,0.80,0.85];
 const UPPER_LOWER_PB_PROGRAM={
   1:{name:'Upper A',time:'7:30 AM',color:'#4aa3ff',exercises:[
-    {name:'Incline Barbell Bench Press',history:['Incline Barbell Bench Press','Incline Dumbbell Bench Press'],phased:true,sets:4,reps:[6,5,4],pct:UPB_PCT,oneRM:165,step:5,rest:180,restAfter:180,warmupSets:3,notes:'Leave 1 clean rep in the tank.'},
+    {name:'Incline Barbell Bench Press',history:['Incline Barbell Bench Press','Incline Dumbbell Bench Press'],phased:true,sets:5,reps:[6,5,4],pct:UPB_PCT,oneRM:165,step:5,rest:180,restAfter:180,warmupSets:3,notes:'Leave 1 clean rep in the tank.'},
     {name:'Barbell Row',history:['Barbell Row'],sets:4,monthReps:[8,8,8],startWeight:185,step:5,rest:120,restAfter:120,warmupSets:1},
     {name:'Strict Pull-Up',history:['Pull Up','Chin Up'],sets:3,monthReps:[6,8,10],startWeight:0,step:5,rest:120,restAfter:120,notes:'Add weight once 10 clean reps on all sets.'},
     {name:'Incline Dumbbell Fly',history:['Incline Dumbbell Fly'],sets:3,monthReps:[10,12,15],startWeight:20,step:5,rest:75,restAfter:90},
@@ -75,7 +75,7 @@ const UPPER_LOWER_PB_PROGRAM={
     {name:'One-Dumbbell Overhead Triceps Extension',history:['Dumbbell Overhead Triceps Extension'],sets:3,monthReps:[10,12,15],startWeight:40,step:5,rest:75,restAfter:0}
   ]},
   5:{name:'Lower B',time:'7:30 AM',color:'#ff5c8a',exercises:[
-    {name:'Barbell Deadlift',history:['Barbell Deadlift','Deadlift'],phased:true,sets:4,reps:[5,5,5],pct:UPB_PCT,oneRM:385,step:10,rest:240,restAfter:180,warmupSets:3,notes:'Dead stop every rep, reset your brace, no bouncing.'},
+    {name:'Barbell Deadlift',history:['Barbell Deadlift','Deadlift'],phased:true,sets:5,reps:[5,5,5],pct:UPB_PCT,oneRM:385,step:10,rest:240,restAfter:180,warmupSets:3,notes:'Dead stop every rep, reset your brace, no bouncing.'},
     {name:'Front Box Squat',history:['Front Box Squat'],sets:3,monthReps:[8,8,8],startWeight:185,step:5,rest:150,restAfter:120,warmupSets:2},
     {name:'Leg Extension',history:['Leg Extension'],sets:3,monthReps:[12,15,15],startWeight:100,step:5,rest:0,restAfter:0,notes:'Superset with Lying Leg Curl.'},
     {name:'Lying Leg Curl',history:['Lying Leg Curl'],sets:3,monthReps:[10,12,12],startWeight:70,step:5,rest:75,restAfter:90},
@@ -103,6 +103,7 @@ const INSANITY_CATCHUP_VERSION=1;
 const GAMIFY_VERSION=1;
 const PROGRAM_LIBRARY_VERSION=2;
 const UPPER_LOWER_PB_V2_VERSION=1;
+const UPPER_LOWER_PB_SETS_VERSION=1;
 const INSANITY_START='2026-08-17';
 const INSANITY_WEEKS=[
   ['Fit Test','Plyometric Cardio Circuit','Cardio Power & Resistance','Cardio Recovery','Pure Cardio','Plyometric Cardio Circuit'],
@@ -207,6 +208,12 @@ if((state.upperLowerPBV2Version||0)<UPPER_LOWER_PB_V2_VERSION){
     if(state.activeProgramId==='upperLowerPB')state.program=deep(UPPER_LOWER_PB_PROGRAM);
   }
   state.upperLowerPBV2Version=UPPER_LOWER_PB_V2_VERSION;save();
+}
+if((state.upperLowerPBSetsVersion||0)<UPPER_LOWER_PB_SETS_VERSION){
+  const bumpSets=prog=>{if(!prog)return;Object.values(prog).forEach(day=>(day.exercises||[]).forEach(e=>{if((e.name==='Incline Barbell Bench Press'||e.name==='Barbell Deadlift')&&e.sets<5)e.sets=5}))};
+  if(state.programLibrary&&state.programLibrary.upperLowerPB)bumpSets(state.programLibrary.upperLowerPB.program);
+  if(state.activeProgramId==='upperLowerPB')bumpSets(state.program);
+  state.upperLowerPBSetsVersion=UPPER_LOWER_PB_SETS_VERSION;save();
 }
 function levelInfo(xp){xp=xp||0;let level=1,total=0,need=100;while(xp>=total+need){total+=need;level++;need=100+(level-1)*25}return {level,into:xp-total,need,xp}}
 function levelTitle(level){if(level<=5)return 'Titan';if(level<=10)return 'Gym Rat';if(level<=20)return 'Conqueror';return 'Juggernaut'}
