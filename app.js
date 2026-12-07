@@ -141,8 +141,6 @@ const FAVORITE_CATEGORIES=['Breakfast','Lunch','Dinner','Snack','Shake'];
 const FAVORITE_ICONS=['🍳','🥓','🧇','🥞','🍞','🥪','🍗','🥩','🍔','🌮','🍜','🍝','🍕','🥗','🍚','🍲','🥙','🍎','🥤','🥛','🍫'];
 const BODYPART_RE={chestchamp:/bench|fly|chest|pec/i,backbuilder:/deadlift|row|pulldown|lat pull/i,legday:/squat|leg press|leg extension|leg curl|calf|lunge/i,shoulderforge:/overhead press|military press|lateral raise|rear.delt|shoulder/i,armarsenal:/curl|triceps|tricep|bicep/i};
 const BODYPART_ICON={chestchamp:'icons/chestchamp.png',backbuilder:'icons/backbuilder.png',legday:'icons/legday.png',shoulderforge:'icons/shoulderforge.png',armarsenal:'icons/armarsenal.png',rest:'icons/rest.png'};
-const BODYPART_LABEL={chestchamp:'Chest',legday:'Legs',shoulderforge:'Shoulders',armarsenal:'Arms',backbuilder:'Back'};
-const BODYPART_ORDER=['chestchamp','legday','shoulderforge','armarsenal','backbuilder'];
 function dayBodypartIcon(dow){
   const p=state.program[dow];
   if(!p||!p.exercises||!p.exercises.length)return BODYPART_ICON.rest;
@@ -789,10 +787,19 @@ function historyCalendarHTML(){
   const monthKey=ui.historyCalMonth||calMonthKey(nowDate());
   return monthCalendarHTML(monthKey,loggedDates,'cal-nav');
 }
-function bodypartHistoryListHTML(id){
-  const re=BODYPART_RE[id];
-  const matches=state.workouts.filter(w=>re&&(w.exercises||[]).some(e=>!e.skipped&&re.test(e.name))).sort((a,b)=>(b.endTs||0)-(a.endTs||0));
-  if(!matches.length)return `<div class="history-empty">No ${BODYPART_LABEL[id]} workouts logged yet.</div>`;
+function workoutDayNames(){
+  const order=[],seen=new Set();
+  WEEK_ORDER.forEach(d=>{const p=state.program[d];if(p&&p.name&&!seen.has(p.name)){seen.add(p.name);order.push(p.name)}});
+  const rest=[...new Set(state.workouts.map(w=>w.name).filter(Boolean))].filter(n=>!seen.has(n));
+  rest.sort((a,b)=>{
+    const lastOf=n=>Math.max(0,...state.workouts.filter(w=>w.name===n).map(w=>w.endTs||0));
+    return lastOf(b)-lastOf(a);
+  });
+  return [...order,...rest];
+}
+function dayNameHistoryListHTML(name){
+  const matches=state.workouts.filter(w=>w.name===name).sort((a,b)=>(b.endTs||0)-(a.endTs||0));
+  if(!matches.length)return `<div class="history-empty">No ${esc(name)} workouts logged yet.</div>`;
   return matches.map(w=>historyItem({...w,kind:'strength'})).join('');
 }
 function foodHistoryCalendarHTML(){
@@ -808,7 +815,7 @@ function showCalendarDay(dateStr){
   overlay.querySelector('[data-close]').onclick=()=>overlay.remove();
   bindCommon();
 }
-function historySection(){const body=ui.historyFilter==='all'?historyCalendarHTML():bodypartHistoryListHTML(ui.historyFilter);return `<div class="tabs"><button class="tab ${ui.historyFilter==='all'?'active':''}" data-hf="all">All Workouts</button>${BODYPART_ORDER.map(id=>`<button class="tab ${ui.historyFilter===id?'active':''}" data-hf="${id}">${BODYPART_LABEL[id]}</button>`).join('')}</div><div class="card"><div class="row between"><div class="section-title">WORKOUT HISTORY</div><button class="btn small ghost" data-add-workout>+ Add Workout</button></div>${body}</div>`}
+function historySection(){const names=workoutDayNames();const body=ui.historyFilter==='all'?historyCalendarHTML():dayNameHistoryListHTML(ui.historyFilter);return `<div class="tabs"><button class="tab ${ui.historyFilter==='all'?'active':''}" data-hf="all">All Workouts</button>${names.map(n=>`<button class="tab ${ui.historyFilter===n?'active':''}" data-hf="${esc(n)}">${esc(n)}</button>`).join('')}</div><div class="card"><div class="row between"><div class="section-title">WORKOUT HISTORY</div><button class="btn small ghost" data-add-workout>+ Add Workout</button></div>${body}</div>`}
 function historyItem(w){if(w.kind==='insanity'){const t=fmtTime(w.endTs);return `<div class="history-item"><div class="row between"><div><div class="history-name">${esc(w.name||'Insanity')}</div><div class="muted">${w.date}${t?` • ${t}`:''} • ${w.duration||'completed'}</div></div><span class="row gap"><span class="badge">CARDIO</span><button class="mini-toggle danger" data-insanity-del="${w.id}">✕</button></span></div></div>`}const sets=w.exercises?.reduce((n,e)=>n+e.sets.filter(s=>s.done&&!s.warmup).length,0)||0;const vol=w.exercises?.reduce((n,e)=>n+e.sets.filter(s=>s.done&&!s.warmup).reduce((a,s)=>a+(+s.weight||0)*(+s.reps||0),0),0)||0;const t=fmtTime(w.startTs);const noteLine=w.notes?`<div class="subtle" style="margin-top:6px">📝 ${esc(w.notes)}</div>`:'';return `<div class="history-item" data-history-id="${w.id}"><div class="row between"><div><div class="history-name">${esc(w.name)}</div><div class="muted">${w.date}${t?` • ${t}`:''} • ${sets} work sets</div></div><div style="text-align:right"><span class="badge">${Math.round(vol).toLocaleString()} lb vol</span></div></div>${noteLine}</div>`}
 function favoriteItems(fav){return Array.isArray(fav.items)?fav.items:[{id:'legacy',name:fav.name,calories:fav.calories||0,protein:fav.protein||0,carbs:fav.carbs||0,fat:fav.fat||0,qty:1}]}
 function favoriteTotals(fav){return favoriteItems(fav).reduce((t,it)=>{const q=+it.qty||0;t.calories+=(+it.calories||0)*q;t.protein+=(+it.protein||0)*q;t.carbs+=(+it.carbs||0)*q;t.fat+=(+it.fat||0)*q;return t},{calories:0,protein:0,carbs:0,fat:0})}

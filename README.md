@@ -370,16 +370,32 @@ and › step between months. It's the same day-detail view Progress →
 History uses (currently hidden from that tab bar, but this calendar
 popup reaches the same underlying view directly either way).
 
-The other tabs — Chest, Legs, Shoulders, Arms, Back — switch away from
-the calendar to a plain chronological list of just that bodypart's
-workouts (name, date, work sets, volume), the same list style Workout
-History used before the calendar existed. They use the same
-exercise-name matching as the day-chip icons and the Chest
-Champion/Back Builder/etc. trophies, so e.g. Legs lists every workout that
-included a leg exercise, across any program — tap one to open its full
-detail, same as before. Only All Workouts is a calendar; a calendar
-filtered down to one bodypart would mostly be empty squares, so a list
-reads better there.
+The other tabs switch away from the calendar to a plain chronological
+list of just that tab's workouts (name, date, work sets, volume), the
+same list style Workout History used before the calendar existed — tap
+one to open its full detail, same as before. Only All Workouts is a
+calendar; a calendar filtered down to one tab would mostly be empty
+squares, so a list reads better there.
+
+These tabs are the program's own day names, not fixed bodypart
+categories — whatever your active program's days are actually called
+(Upper A/Lower A/Upper B/Lower B for the Upper/Lower split, Chest/
+Legs/Shoulders/Arms/Back for the bro-split default, or anything a
+custom program's days are named) shows up as a tab, built from the
+exact name each workout was logged under. A bro-split day trains one
+muscle group, so filtering by Chest or Legs still works the way it
+always did; a program like Upper/Lower where one session trains
+several muscle groups at once wouldn't fit neatly into any single
+bodypart tab anyway, and now doesn't try to — Upper A is just its own
+tab. Switching programs doesn't drop old tabs either: any day name
+you've ever actually logged a workout under keeps its own tab
+(ordered after the current program's own days), so past history under
+an old program's day names stays just as filterable as it was before
+you switched. (The day-chip icons above and the Chest Champion/Back
+Builder/etc. trophies still use exercise-name matching to detect
+bodypart work across any program — that part is unchanged, since
+"did this session include leg work" is still a meaningful question
+regardless of what the session as a whole was called.)
 
 Every workout has always recorded exactly when it happened — the app
 just wasn't showing it anywhere. It now is: the time (and a start–end
