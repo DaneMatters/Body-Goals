@@ -58,7 +58,7 @@ const UPPER_LOWER_PB_PROGRAM={
   ]},
   2:{name:'Lower A',time:'7:30 AM',color:'#22c3a6',exercises:[
     {name:'Barbell Back Squat',history:['Barbell Squat'],phased:true,sets:4,reps:[6,5,4],pct:UPB_PCT,oneRM:280,step:5,rest:180,restAfter:180,warmupSets:3,notes:'Leave 1 clean rep in the tank. Hip crease below top of knee.'},
-    {name:'Romanian Deadlift',history:['Romanian Deadlift'],sets:3,monthReps:[8,8,8],startWeight:185,step:5,rest:120,restAfter:120,warmupSets:1,notes:'Soft knees, push hips back, feel the hamstring stretch.'},
+    {name:'Back Extension',history:['Back Extension','Back Extensions','Hyperextension','45 Degree Back Extension','Weighted Back Extension'],sets:3,monthReps:[12,15,20],startWeight:0,step:5,rest:75,restAfter:90,notes:'Squeeze glutes and hamstrings at the top, don’t hyperextend the lower back.'},
     {name:'Leg Press',history:['Leg Press'],sets:3,monthReps:[10,12,15],startWeight:270,step:10,rest:120,restAfter:120,warmupSets:1},
     {name:'Seated Leg Curl',history:['Seated Leg Curl'],sets:3,monthReps:[10,12,15],startWeight:70,step:5,rest:75,restAfter:90},
     {name:'Standing Calf Raise',history:['Standing Calf Raise','Standing Calf Raise Machine'],sets:4,monthReps:[10,12,15],startWeight:90,step:5,rest:60,restAfter:60,notes:'Full stretch at the bottom, 1-second pause.'},
@@ -104,6 +104,7 @@ const GAMIFY_VERSION=1;
 const PROGRAM_LIBRARY_VERSION=2;
 const UPPER_LOWER_PB_V2_VERSION=1;
 const UPPER_LOWER_PB_SETS_VERSION=1;
+const UPPER_LOWER_PB_RDL_SWAP_VERSION=1;
 const INSANITY_START='2026-08-17';
 const INSANITY_WEEKS=[
   ['Fit Test','Plyometric Cardio Circuit','Cardio Power & Resistance','Cardio Recovery','Pure Cardio','Plyometric Cardio Circuit'],
@@ -212,6 +213,12 @@ if((state.upperLowerPBSetsVersion||0)<UPPER_LOWER_PB_SETS_VERSION){
   if(state.programLibrary&&state.programLibrary.upperLowerPB)bumpSets(state.programLibrary.upperLowerPB.program);
   if(state.activeProgramId==='upperLowerPB')bumpSets(state.program);
   state.upperLowerPBSetsVersion=UPPER_LOWER_PB_SETS_VERSION;save();
+}
+if((state.upperLowerPBRdlSwapVersion||0)<UPPER_LOWER_PB_RDL_SWAP_VERSION){
+  const swapRdl=prog=>{if(!prog)return;Object.values(prog).forEach(day=>{const i=(day.exercises||[]).findIndex(e=>e.name==='Romanian Deadlift');if(i>-1)day.exercises[i]=deep(UPPER_LOWER_PB_PROGRAM[2].exercises[1])})};
+  if(state.programLibrary&&state.programLibrary.upperLowerPB)swapRdl(state.programLibrary.upperLowerPB.program);
+  if(state.activeProgramId==='upperLowerPB')swapRdl(state.program);
+  state.upperLowerPBRdlSwapVersion=UPPER_LOWER_PB_RDL_SWAP_VERSION;save();
 }
 function levelInfo(xp){xp=xp||0;let level=1,total=0,need=100;while(xp>=total+need){total+=need;level++;need=100+(level-1)*25}return {level,into:xp-total,need,xp}}
 function levelTitle(level){if(level<=5)return 'Titan';if(level<=10)return 'Gym Rat';if(level<=20)return 'Conqueror';return 'Juggernaut'}
