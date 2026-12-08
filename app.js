@@ -68,7 +68,7 @@ const UPPER_LOWER_PB_PROGRAM={
     {name:'Standing Barbell Military Press',history:['Standing Military Press','Overhead Press'],phased:true,sets:4,reps:[6,5,4],pct:UPB_PCT,oneRM:140,step:5,rest:180,restAfter:180,warmupSets:3,notes:'Strict, no leg drive. Brace and squeeze glutes.'},
     {name:'Strict Chin-Up',history:['Chin Up','Pull Up'],sets:3,monthReps:[6,8,10],startWeight:0,step:5,rest:120,restAfter:120,notes:'Add weight once 10 clean reps on all sets.'},
     {name:'Flat Dumbbell Bench Press',history:['Flat Dumbbell Bench Press'],sets:3,monthReps:[8,10,12],startWeight:70,step:5,rest:120,restAfter:120,warmupSets:1},
-    {name:'One-Arm Dumbbell Row',history:['Dumbbell Row'],sets:3,monthReps:[8,10,12],startWeight:70,step:5,rest:90,restAfter:90},
+    {name:'Single-Arm Lat Pulldown',history:['Single-Arm Lat Pulldown','Single Arm Lat Pulldown','One-Arm Lat Pulldown'],sets:3,monthReps:[8,10,12],startWeight:0,step:5,rest:90,restAfter:90,notes:'Reach and lean back slightly, pull elbow down and back — feel it in the lat, not the arm.'},
     {name:'Dumbbell Lateral Raise',history:['Lateral Dumbbell Raise','Seated Dumbbell Lateral Raise'],sets:3,monthReps:[12,15,20],startWeight:15,step:5,rest:0,restAfter:0,notes:'Superset with Bent-Over Rear-Delt Raise.'},
     {name:'Bent-Over Rear-Delt Raise',history:['Seated Bent Over Rear Delt Raise'],sets:3,monthReps:[15,15,15],startWeight:10,step:5,rest:60,restAfter:90},
     {name:'Seated Dumbbell Curl',history:['Seated Dumbbell Curl'],sets:3,monthReps:[10,12,12],startWeight:20,step:5,rest:0,restAfter:0,notes:'Superset with One-Dumbbell Overhead Triceps Extension.'},
@@ -105,6 +105,7 @@ const PROGRAM_LIBRARY_VERSION=2;
 const UPPER_LOWER_PB_V2_VERSION=1;
 const UPPER_LOWER_PB_SETS_VERSION=1;
 const UPPER_LOWER_PB_RDL_SWAP_VERSION=1;
+const UPPER_LOWER_PB_ROW_SWAP_VERSION=1;
 const INSANITY_START='2026-08-17';
 const INSANITY_WEEKS=[
   ['Fit Test','Plyometric Cardio Circuit','Cardio Power & Resistance','Cardio Recovery','Pure Cardio','Plyometric Cardio Circuit'],
@@ -219,6 +220,12 @@ if((state.upperLowerPBRdlSwapVersion||0)<UPPER_LOWER_PB_RDL_SWAP_VERSION){
   if(state.programLibrary&&state.programLibrary.upperLowerPB)swapRdl(state.programLibrary.upperLowerPB.program);
   if(state.activeProgramId==='upperLowerPB')swapRdl(state.program);
   state.upperLowerPBRdlSwapVersion=UPPER_LOWER_PB_RDL_SWAP_VERSION;save();
+}
+if((state.upperLowerPBRowSwapVersion||0)<UPPER_LOWER_PB_ROW_SWAP_VERSION){
+  const swapRow=prog=>{if(!prog)return;Object.values(prog).forEach(day=>{const i=(day.exercises||[]).findIndex(e=>e.name==='One-Arm Dumbbell Row');if(i>-1)day.exercises[i]=deep(UPPER_LOWER_PB_PROGRAM[4].exercises[3])})};
+  if(state.programLibrary&&state.programLibrary.upperLowerPB)swapRow(state.programLibrary.upperLowerPB.program);
+  if(state.activeProgramId==='upperLowerPB')swapRow(state.program);
+  state.upperLowerPBRowSwapVersion=UPPER_LOWER_PB_ROW_SWAP_VERSION;save();
 }
 function levelInfo(xp){xp=xp||0;let level=1,total=0,need=100;while(xp>=total+need){total+=need;level++;need=100+(level-1)*25}return {level,into:xp-total,need,xp}}
 function levelTitle(level){if(level<=5)return 'Titan';if(level<=10)return 'Gym Rat';if(level<=20)return 'Conqueror';return 'Juggernaut'}
