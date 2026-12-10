@@ -496,7 +496,13 @@ deadlift — are now %1RM-phased on this program too, same 3-month/75%
 →80%→85% structure as the other program, just with its own 1RMs and
 rep scheme (6/5/4 reps for the first three, a flat 5/5/5 for deadlift).
 Incline bench and deadlift run 5 sets; back squat and overhead press
-stay at 4.
+stay at 4. Upper A/B each carry one cool-down stretch video covering
+the full upper body in a single ~5-minute routine (rather than a
+separate video per muscle group, which added up to too long a
+cool-down for a day that trains everything at once); Lower A/B each
+carry two — Legs and Back — reusing the same two videos already bundled
+with the other program, since deadlift/back-extension-style posterior
+chain work on a leg day benefits from both.
 + NEW creates a blank program and drops you straight into EDIT mode to
 build it out with the same Add Day/Add Exercise tools used everywhere
 else — there's no separate "custom program" flow, building your own

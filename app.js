@@ -45,8 +45,10 @@ const DEFAULT_PROGRAM={
   ]}
 };
 const UPB_PCT=[0.75,0.80,0.85];
+const UPB_UPPER_STRETCH=[{label:'Upper Body',url:'https://youtu.be/anpjj4Kj6sA'}];
+const UPB_LOWER_STRETCH=[{label:'Legs',url:'https://www.youtube.com/watch?v=425X5y4yzvY'},{label:'Back',url:'https://www.youtube.com/watch?v=DrkBSODtE5s'}];
 const UPPER_LOWER_PB_PROGRAM={
-  1:{name:'Upper A',time:'7:30 AM',color:'#4aa3ff',exercises:[
+  1:{name:'Upper A',time:'7:30 AM',color:'#4aa3ff',stretchVideos:UPB_UPPER_STRETCH,exercises:[
     {name:'Incline Barbell Bench Press',history:['Incline Barbell Bench Press','Incline Dumbbell Bench Press'],phased:true,sets:5,reps:[6,5,4],pct:UPB_PCT,oneRM:165,step:5,rest:180,restAfter:180,warmupSets:3,notes:'Leave 1 clean rep in the tank.'},
     {name:'Barbell Row',history:['Barbell Row'],sets:4,monthReps:[8,8,8],startWeight:185,step:5,rest:120,restAfter:120,warmupSets:1},
     {name:'Strict Pull-Up',history:['Pull Up','Chin Up'],sets:3,monthReps:[6,8,10],startWeight:0,step:5,rest:120,restAfter:120,notes:'Add weight once 10 clean reps on all sets.'},
@@ -56,7 +58,7 @@ const UPPER_LOWER_PB_PROGRAM={
     {name:'Barbell Curl',history:['Barbell Curl'],sets:3,monthReps:[8,10,12],startWeight:70,step:5,rest:0,restAfter:0,notes:'Superset with Rope Triceps Pushdown.'},
     {name:'Rope Triceps Pushdown',history:['Rope Push Down'],sets:3,monthReps:[10,12,15],startWeight:40,step:5,rest:75,restAfter:0}
   ]},
-  2:{name:'Lower A',time:'7:30 AM',color:'#22c3a6',exercises:[
+  2:{name:'Lower A',time:'7:30 AM',color:'#22c3a6',stretchVideos:UPB_LOWER_STRETCH,exercises:[
     {name:'Barbell Back Squat',history:['Barbell Squat'],phased:true,sets:4,reps:[6,5,4],pct:UPB_PCT,oneRM:280,step:5,rest:180,restAfter:180,warmupSets:3,notes:'Leave 1 clean rep in the tank. Hip crease below top of knee.'},
     {name:'Back Extension',history:['Back Extension','Back Extensions','Hyperextension','45 Degree Back Extension','Weighted Back Extension'],sets:3,monthReps:[12,15,20],startWeight:0,step:5,rest:75,restAfter:90,notes:'Squeeze glutes and hamstrings at the top, don’t hyperextend the lower back.'},
     {name:'Leg Press',history:['Leg Press'],sets:3,monthReps:[10,12,15],startWeight:270,step:10,rest:120,restAfter:120,warmupSets:1},
@@ -64,7 +66,7 @@ const UPPER_LOWER_PB_PROGRAM={
     {name:'Standing Calf Raise',history:['Standing Calf Raise','Standing Calf Raise Machine'],sets:4,monthReps:[10,12,15],startWeight:90,step:5,rest:60,restAfter:60,notes:'Full stretch at the bottom, 1-second pause.'},
     {name:'Hanging Leg Raise',history:['Hanging Leg Raise'],sets:3,monthReps:[10,12,15],startWeight:0,step:5,rest:60,restAfter:0}
   ]},
-  4:{name:'Upper B',time:'7:30 AM',color:'#b98cff',exercises:[
+  4:{name:'Upper B',time:'7:30 AM',color:'#b98cff',stretchVideos:UPB_UPPER_STRETCH,exercises:[
     {name:'Standing Barbell Military Press',history:['Standing Military Press','Overhead Press'],phased:true,sets:4,reps:[6,5,4],pct:UPB_PCT,oneRM:140,step:5,rest:180,restAfter:180,warmupSets:3,notes:'Strict, no leg drive. Brace and squeeze glutes.'},
     {name:'Strict Chin-Up',history:['Chin Up','Pull Up'],sets:3,monthReps:[6,8,10],startWeight:0,step:5,rest:120,restAfter:120,notes:'Add weight once 10 clean reps on all sets.'},
     {name:'Flat Dumbbell Bench Press',history:['Flat Dumbbell Bench Press'],sets:3,monthReps:[8,10,12],startWeight:70,step:5,rest:120,restAfter:120,warmupSets:1},
@@ -74,7 +76,7 @@ const UPPER_LOWER_PB_PROGRAM={
     {name:'Seated Dumbbell Curl',history:['Seated Dumbbell Curl'],sets:3,monthReps:[10,12,12],startWeight:20,step:5,rest:0,restAfter:0,notes:'Superset with One-Dumbbell Overhead Triceps Extension.'},
     {name:'One-Dumbbell Overhead Triceps Extension',history:['Dumbbell Overhead Triceps Extension'],sets:3,monthReps:[10,12,15],startWeight:40,step:5,rest:75,restAfter:0}
   ]},
-  5:{name:'Lower B',time:'7:30 AM',color:'#ff5c8a',exercises:[
+  5:{name:'Lower B',time:'7:30 AM',color:'#ff5c8a',stretchVideos:UPB_LOWER_STRETCH,exercises:[
     {name:'Barbell Deadlift',history:['Barbell Deadlift','Deadlift'],phased:true,sets:5,reps:[5,5,5],pct:UPB_PCT,oneRM:385,step:10,rest:240,restAfter:180,warmupSets:3,notes:'Dead stop every rep, reset your brace, no bouncing.'},
     {name:'Front Box Squat',history:['Front Box Squat'],sets:3,monthReps:[8,8,8],startWeight:185,step:5,rest:150,restAfter:120,warmupSets:2},
     {name:'Leg Extension',history:['Leg Extension'],sets:3,monthReps:[12,15,15],startWeight:100,step:5,rest:0,restAfter:0,notes:'Superset with Lying Leg Curl.'},
@@ -106,6 +108,7 @@ const UPPER_LOWER_PB_V2_VERSION=1;
 const UPPER_LOWER_PB_SETS_VERSION=1;
 const UPPER_LOWER_PB_RDL_SWAP_VERSION=1;
 const UPPER_LOWER_PB_ROW_SWAP_VERSION=1;
+const UPPER_LOWER_PB_STRETCH_VERSION=1;
 const INSANITY_START='2026-08-17';
 const INSANITY_WEEKS=[
   ['Fit Test','Plyometric Cardio Circuit','Cardio Power & Resistance','Cardio Recovery','Pure Cardio','Plyometric Cardio Circuit'],
@@ -226,6 +229,16 @@ if((state.upperLowerPBRowSwapVersion||0)<UPPER_LOWER_PB_ROW_SWAP_VERSION){
   if(state.programLibrary&&state.programLibrary.upperLowerPB)swapRow(state.programLibrary.upperLowerPB.program);
   if(state.activeProgramId==='upperLowerPB')swapRow(state.program);
   state.upperLowerPBRowSwapVersion=UPPER_LOWER_PB_ROW_SWAP_VERSION;save();
+}
+if((state.upperLowerPBStretchVersion||0)<UPPER_LOWER_PB_STRETCH_VERSION){
+  const addStretch=prog=>{if(!prog)return;Object.values(prog).forEach(day=>{
+    if(day.stretchVideos&&day.stretchVideos.length)return;
+    if(/^Upper/.test(day.name))day.stretchVideos=deep(UPB_UPPER_STRETCH);
+    else if(/^Lower/.test(day.name))day.stretchVideos=deep(UPB_LOWER_STRETCH);
+  })};
+  if(state.programLibrary&&state.programLibrary.upperLowerPB)addStretch(state.programLibrary.upperLowerPB.program);
+  if(state.activeProgramId==='upperLowerPB')addStretch(state.program);
+  state.upperLowerPBStretchVersion=UPPER_LOWER_PB_STRETCH_VERSION;save();
 }
 function levelInfo(xp){xp=xp||0;let level=1,total=0,need=100;while(xp>=total+need){total+=need;level++;need=100+(level-1)*25}return {level,into:xp-total,need,xp}}
 function levelTitle(level){if(level<=5)return 'Titan';if(level<=10)return 'Gym Rat';if(level<=20)return 'Conqueror';return 'Juggernaut'}
