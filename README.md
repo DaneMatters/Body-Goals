@@ -459,6 +459,23 @@ program) still resolves it — each such session forgives one missed
 day, so the total keeps reconciling instead of ever showing more done
 than the program actually calls for.
 
+## Quick Arm Workout
+A 🦾 QUICK ARM WORKOUT button sits right on the Workouts tab, above
+Today's Exercises, for whenever a session didn't hit arms enough and
+you want to add a dedicated arm finisher without switching programs or
+building anything by hand. Tapping it starts a session using the Mike
+O'Hearn program's own Arms day — all 6 exercises, seeded from your own
+logged history the same way any other session is — and logs it under
+the name "Arms" once finished, same as if it were a normal workout
+(it'll show up as its own "Arms" tab in Workout History too). It reads
+Mike O'Hearn's Arms day whether or not that program is currently
+active, and starting it doesn't touch which program is loaded, your
+day/week counter, or anything else about your active program —
+finishing it (or cancelling it) leaves everything exactly where it was.
+Only blocked the same way any other workout start is: if you already
+have a workout in progress, the button resumes that one instead of
+starting a second.
+
 ## Multiple programs
 More than one full program can be saved at once, and only one is ever
 "loaded" and active — the one the Workouts tab actually shows and starts
