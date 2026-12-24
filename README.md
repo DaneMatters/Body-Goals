@@ -467,15 +467,9 @@ program; rep ranges, starting weights, and rest times for every
 exercise come from the bundled historical FitNotes data for that exact
 exercise (reusing an existing program's definition outright wherever
 the same exercise/rep-scheme already existed there, e.g. the Arms day
-is identical to Mike O'Hearn's own). Three lifts — Barbell Squat (7
-sets), Standing Military Press (4 sets), Dead Lift (7 sets) — are set
-to a flat, low rep count (3, 3, and 2 respectively) matching the exact
-historical sessions logged at that same set count, which in practice
-were a heavier top set followed by ramping-down backoff sets; this app
-only supports one rep target per exercise rather than a different
-number per set, so the backoff pattern itself isn't represented —
-adjust via Edit Program if you actually ramp weight set to set. The
-source template's ab and cardio finishers (Hanging Leg Raise/Hanging
+is identical to Mike O'Hearn's own). The big four — Incline Barbell
+Bench Press, Barbell Squat, Standing Military Press, Dead Lift — all
+run a flat 5×6. The source template's ab and cardio finishers (Hanging Leg Raise/Hanging
 Knee Raise, Face Pulls) are included since they're weight×reps
 movements this app already tracks; the cardio finishers (Stationary
 Bike, Stair Climber) aren't, since this app only tracks weight×reps,
