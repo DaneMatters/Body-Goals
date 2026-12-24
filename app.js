@@ -86,6 +86,53 @@ const UPPER_LOWER_PB_PROGRAM={
   ]}
 };
 const UPPER_LOWER_PB_NOTES='Main lifts: follow the monthly percentages. If every rep goes clean with 2+ reps left in the tank, bump that lift\'s oneRM by 5–10 lb next month.\nAccessories: when every set hits the target reps with good form, add one weight step next session.\nPull-ups/chin-ups: bodyweight until 10 clean reps on all sets, then add weight.';
+const PB5_STRETCH_CHEST=[{label:'Chest',url:'https://youtu.be/aR-u_PRGZkY?si=VurvAhNY3MIZAzu2'}];
+const PB5_STRETCH_LEGS=[{label:'Legs',url:'https://www.youtube.com/watch?v=425X5y4yzvY'}];
+const PB5_STRETCH_SHOULDERS=[{label:'Shoulders',url:'https://www.youtube.com/watch?v=qLsgIzQ8_eQ'}];
+const PB5_STRETCH_ARMS=[{label:'Biceps',url:'https://www.youtube.com/watch?v=Xm6rif0Crcg'},{label:'Triceps',url:'https://www.youtube.com/watch?v=03XyeYNxOSc'}];
+const PB5_STRETCH_BACK=[{label:'Back',url:'https://www.youtube.com/watch?v=DrkBSODtE5s'}];
+const POWERBUILDING_PROGRAM={
+  1:{name:'Chest Abs',time:'7:30 AM',color:'#4aa3ff',stretchVideos:PB5_STRETCH_CHEST,exercises:[
+    {name:'Flat Dumbbell Bench Press',history:['Flat Dumbbell Bench Press'],sets:5,monthReps:[8,10,12],startWeight:70,step:5,rest:120,restAfter:120},
+    {name:'Incline Barbell Bench Press',history:['Incline Barbell Bench Press'],sets:6,min:5,max:5,startWeight:135,step:5,rest:120,restAfter:120,notes:'Flat 5 reps every set, matching your last logged sessions on this lift.'},
+    {name:'Incline Dumbbell Fly',history:['Incline Dumbbell Fly'],sets:3,monthReps:[10,12,15],startWeight:20,step:5,rest:75,restAfter:90},
+    {name:'Hanging Leg Raise',history:['Hanging Leg Raise'],sets:3,monthReps:[10,12,15],startWeight:0,step:5,rest:60,restAfter:0},
+    {name:'Face Pulls',history:['Face Pulls','Face Pull'],sets:3,monthReps:[15,15,15],startWeight:50,step:5,rest:60,restAfter:90}
+  ]},
+  2:{name:'Leg Abs',time:'7:30 AM',color:'#22c3a6',stretchVideos:PB5_STRETCH_LEGS,exercises:[
+    {name:'Hanging Knee Raise',history:['Hanging Knee Raise'],sets:3,min:10,max:12,startWeight:0,step:5,rest:60,restAfter:0},
+    {name:'Barbell Squat',history:['Barbell Squat','Barbell Back Squat'],sets:7,min:3,max:3,startWeight:185,step:10,rest:150,restAfter:120,notes:'Flat 3 reps every set (top set + ramping backoffs), matching your last logged sessions at this set count.'},
+    {name:'Leg Press',history:['Leg Press'],sets:5,monthReps:[10,12,15],startWeight:270,step:10,rest:120,restAfter:120},
+    {name:'Leg Extension Machine',history:['Leg Extension','Leg Extension Machine'],sets:3,monthReps:[12,15,15],startWeight:100,step:5,rest:0,restAfter:0},
+    {name:'Face Pulls',history:['Face Pulls','Face Pull'],sets:3,monthReps:[15,15,15],startWeight:50,step:5,rest:60,restAfter:90}
+  ]},
+  3:{name:'Shoulders Abs',time:'7:30 AM',color:'#b98cff',stretchVideos:PB5_STRETCH_SHOULDERS,exercises:[
+    {name:'Standing Military Press',history:['Standing Military Press','Standing Barbell Military Press'],sets:4,min:3,max:3,startWeight:135,step:5,rest:150,restAfter:120,notes:'Flat 3 reps every set, matching your last logged 4-set session on this lift.'},
+    {name:'Upright Barbell Row',history:['Upright Barbell Row'],sets:3,min:8,max:10,startWeight:50,step:5,rest:75,restAfter:90},
+    {name:'Lateral Dumbbell Raise',history:['Lateral Dumbbell Raise','Seated Dumbbell Lateral Raise'],sets:4,monthReps:[12,15,20],startWeight:15,step:5,rest:0,restAfter:0},
+    {name:'Seated Bent Over Rear Delt Raise',history:['Seated Bent Over Rear Delt Raise'],sets:4,monthReps:[15,15,15],startWeight:10,step:5,rest:60,restAfter:90},
+    {name:'Hanging Knee Raise',history:['Hanging Knee Raise'],sets:3,min:10,max:12,startWeight:0,step:5,rest:60,restAfter:0},
+    {name:'Face Pulls',history:['Face Pulls','Face Pull'],sets:3,monthReps:[15,15,15],startWeight:50,step:5,rest:60,restAfter:90}
+  ]},
+  4:{name:'Arms Abs',time:'7:30 AM',color:'#ff8a3d',stretchVideos:PB5_STRETCH_ARMS,exercises:[
+    {name:'Barbell Curl',history:['Barbell Curl'],sets:3,min:8,max:12,step:5,rest:75},
+    {name:'Seated Dumbbell Curl',history:['Seated Dumbbell Curl'],sets:3,min:8,max:12,step:5,rest:75},
+    {name:'Dumbbell Preacher Curl',history:['Dumbbell Preacher Curl'],sets:3,min:10,max:12,startWeight:20,step:5,rest:75},
+    {name:'Lying Triceps Extension',history:['Lying Triceps Extension'],sets:4,min:8,max:12,step:5,rest:75},
+    {name:'Tricep Push Down Machine',history:['Tricep Push Down Machine','Rope Push Down','Triceps Pushdown'],sets:4,min:8,max:12,step:5,rest:75},
+    {name:'Dumbbell Incline Tricep Extension',history:['Dumbbell Incline Tricep Extension','Incline Dumbbell Triceps Extension'],sets:4,min:8,max:12,step:5,rest:75},
+    {name:'Hanging Leg Raise',history:['Hanging Leg Raise'],sets:3,monthReps:[10,12,15],startWeight:0,step:5,rest:60,restAfter:0},
+    {name:'Face Pulls',history:['Face Pulls','Face Pull'],sets:3,monthReps:[15,15,15],startWeight:50,step:5,rest:60,restAfter:90}
+  ]},
+  5:{name:'Back Abs',time:'7:30 AM',color:'#ff5c8a',stretchVideos:PB5_STRETCH_BACK,exercises:[
+    {name:'Dead Lift',history:['Dead Lift'],sets:7,min:2,max:2,startWeight:225,step:10,rest:180,restAfter:150,notes:'Flat 2 reps every set (top set + ramping backoffs), matching your last logged session at this set count.'},
+    {name:'Dumbbell Row',history:['Dumbbell Row','One-Arm Dumbbell Row'],sets:5,min:10,max:10,step:5,rest:90},
+    {name:'Lat Pulldown',history:['Lat Pulldown','Wide-Grip Lat Pulldown'],sets:3,min:8,max:8,step:5,rest:75},
+    {name:'Hanging Knee Raise',history:['Hanging Knee Raise'],sets:3,min:10,max:12,startWeight:0,step:5,rest:60,restAfter:0},
+    {name:'Face Pulls',history:['Face Pulls','Face Pull'],sets:3,monthReps:[15,15,15],startWeight:50,step:5,rest:60,restAfter:90}
+  ]}
+};
+const POWERBUILDING_NOTES='Ported from the FitNotes Powerbuilding template. Squat, Standing Military Press, and Dead Lift are set to a flat low rep count matching your most recent logged sessions at that exact set count (top set + ramping backoffs in practice) — this app only supports one rep target per exercise, not a different number per set, so adjust in Edit Program if you actually ramp weight across the sets. Cardio finishers (Stationary Bike / Stair Climber) from the source template aren\u2019t included since this app only tracks weight\u00d7reps, not time-based cardio \u2014 log those separately however you prefer.';
 const DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const SUBSTITUTE_POOL={
   Chest:['Flat Barbell Bench Press','Incline Dumbbell Bench Press','Flat Dumbbell Bench Press','Incline Dumbbell Fly','Cable Crossover','Dumbbell Pullover'],
@@ -109,6 +156,7 @@ const UPPER_LOWER_PB_SETS_VERSION=1;
 const UPPER_LOWER_PB_RDL_SWAP_VERSION=1;
 const UPPER_LOWER_PB_ROW_SWAP_VERSION=1;
 const UPPER_LOWER_PB_STRETCH_VERSION=1;
+const POWERBUILDING_PROGRAM_VERSION=1;
 const INSANITY_START='2026-08-17';
 const INSANITY_WEEKS=[
   ['Fit Test','Plyometric Cardio Circuit','Cardio Power & Resistance','Cardio Recovery','Pure Cardio','Plyometric Cardio Circuit'],
@@ -239,6 +287,11 @@ if((state.upperLowerPBStretchVersion||0)<UPPER_LOWER_PB_STRETCH_VERSION){
   if(state.programLibrary&&state.programLibrary.upperLowerPB)addStretch(state.programLibrary.upperLowerPB.program);
   if(state.activeProgramId==='upperLowerPB')addStretch(state.program);
   state.upperLowerPBStretchVersion=UPPER_LOWER_PB_STRETCH_VERSION;save();
+}
+if((state.powerbuildingProgramVersion||0)<POWERBUILDING_PROGRAM_VERSION){
+  state.programLibrary=state.programLibrary||{};
+  if(!state.programLibrary.powerbuilding)state.programLibrary.powerbuilding={label:'5-Day Powerbuilding',program:deep(POWERBUILDING_PROGRAM),startDate:null,insanity:false,notes:POWERBUILDING_NOTES};
+  state.powerbuildingProgramVersion=POWERBUILDING_PROGRAM_VERSION;save();
 }
 function levelInfo(xp){xp=xp||0;let level=1,total=0,need=100;while(xp>=total+need){total+=need;level++;need=100+(level-1)*25}return {level,into:xp-total,need,xp}}
 function levelTitle(level){if(level<=5)return 'Titan';if(level<=10)return 'Gym Rat';if(level<=20)return 'Conqueror';return 'Juggernaut'}

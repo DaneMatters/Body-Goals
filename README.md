@@ -459,6 +459,34 @@ program) still resolves it — each such session forgives one missed
 day, so the total keeps reconciling instead of ever showing more done
 than the program actually calls for.
 
+## 5-Day Powerbuilding
+A third bundled program, ported from a 5-day Chest/Legs/Shoulders/Arms/Back
+split originally run in another fitness app (FitNotes) — Monday–Friday,
+weekends rest. Exercise names and set counts come straight from that
+program; rep ranges, starting weights, and rest times for every
+exercise come from the bundled historical FitNotes data for that exact
+exercise (reusing an existing program's definition outright wherever
+the same exercise/rep-scheme already existed there, e.g. the Arms day
+is identical to Mike O'Hearn's own). Three lifts — Barbell Squat (7
+sets), Standing Military Press (4 sets), Dead Lift (7 sets) — are set
+to a flat, low rep count (3, 3, and 2 respectively) matching the exact
+historical sessions logged at that same set count, which in practice
+were a heavier top set followed by ramping-down backoff sets; this app
+only supports one rep target per exercise rather than a different
+number per set, so the backoff pattern itself isn't represented —
+adjust via Edit Program if you actually ramp weight set to set. The
+source template's ab and cardio finishers (Hanging Leg Raise/Hanging
+Knee Raise, Face Pulls) are included since they're weight×reps
+movements this app already tracks; the cardio finishers (Stationary
+Bike, Stair Climber) aren't, since this app only tracks weight×reps,
+not time-based cardio — log those separately however you prefer. Like
+the Upper/Lower program, it's added to Manage Programs without being
+auto-activated — switch to it from the program dropdown whenever
+you're ready to run it, and it gets its own bodypart-matched cool-down
+stretch videos (reusing the exact same videos as Mike O'Hearn's
+matching bodypart days) and day-matched colors, same as every other
+bundled program.
+
 ## Quick Arm Workout
 A 🦾 QUICK ARM WORKOUT button sits right on the Workouts tab, above
 Today's Exercises, for whenever a session didn't hit arms enough and
